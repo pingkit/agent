@@ -3,8 +3,6 @@
 **Your network, watched from something you already own: free on the device, and your iPhone
 gets the alert.**
 
-<!-- The badges render once github.com/pingkit/agent and github.com/pingkit/ha-apps are public
-     (at launch). No Docker Hub mirror: the image is on ghcr.io only (Paul 2026-11-12). -->
 [![Release](https://img.shields.io/github/v/release/pingkit/agent)](https://github.com/pingkit/agent/releases)
 [![Add the repository to your Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fpingkit%2Fha-apps)
 
@@ -173,8 +171,6 @@ Prices in US dollars, each plan with a 1-week free trial:
 | Guardian Plus | $9.99 a month or $79.99 a year | $4.99 a month or $39.99 a year |
 
 A subscription bought on either device counts on both, and the higher tier wins.
-<!-- OWED: the Guardian lifetime purchase ($69.99, plan decision 15) joins this table only once
-     the product exists in App Store Connect and in the build. -->
 
 ## How it compares
 
