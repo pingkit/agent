@@ -233,7 +233,6 @@ journal and says so.
 ## Questions, ideas and problems
 
 - **Questions and ideas**: [GitHub Discussions](https://github.com/pingkit/agent/discussions).
-  <!-- OWED: Paul enables Discussions at launch; this link is a placeholder until then. No public roadmap at launch (Paul, 2026-11-10). -->
 - **Setup guides**: [Docker and NAS](https://pingkit.app/agent/docker/),
   [Raspberry Pi](https://pingkit.app/agent/raspberry-pi/), and the [agent overview](https://pingkit.app/agent/).
 - **Something broken**: open an issue with the **Copy diagnostics** text from the status page's
