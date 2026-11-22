@@ -168,7 +168,7 @@ Prices in US dollars, each plan with a 1-week free trial:
 | | On iPhone | On Mac |
 |---|---|---|
 | PingKit Guardian | $2.99 a month or $24.99 a year | $2.99 a month or $24.99 a year |
-| Guardian Plus | $9.99 a month or $79.99 a year | $4.99 a month or $39.99 a year |
+| Guardian Plus | $9.99 a month or $79.99 a year | $9.99 a month or $79.99 a year |
 
 A subscription bought on either device counts on both, and the higher tier wins.
 
