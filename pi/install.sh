@@ -37,8 +37,8 @@
 # placeholder and refuses to install.
 set -eu
 
-PINGKIT_VERSION="1.0.0"
-PINGKIT_SHA256_AARCH64="4ee3f1bf413f86f4a1f5e113c253f041bf9a27ecfca58f7e0a1299e3a5697b8e"
+PINGKIT_VERSION="1.0.1"
+PINGKIT_SHA256_AARCH64="91af340124f830aa76f89fe677fa89dc5fb41be3e187afb9c50a186966fd4572"
 PINGKIT_RELEASE_BASE="https://github.com/pingkit/agent/releases/download"
 PINGKIT_MANIFEST_URL="https://pingkit.app/agent/latest.json"
 
