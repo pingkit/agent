@@ -11,7 +11,7 @@ section 5.6) and differs only in the notes for its host. Pick one, set
 | `compose.synology.yaml` | Synology DSM 7.2+, Container Manager | Project > Create > paste |
 | `compose.qnap.yaml` | QNAP QTS 5 / QuTS hero, Container Station 3 | Applications > Create > paste |
 | `compose.nas.yaml` | TrueNAS SCALE 24.10+, OpenMediaVault, CasaOS, Portainer | each one's "install from YAML" |
-| `unraid-template.xml` | Unraid, Community Applications | after 0.1.0, from the CA store |
+| `unraid-template.xml` | Unraid (not in Community Applications) | saved by hand, then Docker > Add Container |
 
 ## The posture, and the one privilege
 
@@ -91,4 +91,11 @@ rules:
 
 `docker compose pull && docker compose up -d`, or your NAS's "pull and redeploy". `:1`
 moves to each new 1.x release; to run exactly one signed build, pin the digest from the
-release notes (`ghcr.io/pingkit/agent:1.0.0@sha256:...`).
+release notes (`ghcr.io/pingkit/agent:1.1.0@sha256:...`). `docker images --digests` lists the
+digest of what you pulled, to compare with the release notes. If it differs from the one on the
+agent's page, a newer version may have come out since the agent's daily check. A paired agent
+tells you when a new version is out, and none updates itself under Docker. Installed from a NAS or
+home server's app store? Update it there instead, once the store offers the new version.
+
+1.1.0 updates the data in the volume on its first start, and an earlier version cannot read it
+afterwards. To go back to 1.0.x, start it with a new volume and pair it again.

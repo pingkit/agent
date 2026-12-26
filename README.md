@@ -6,10 +6,6 @@ gets the alert.**
 [![Release](https://img.shields.io/github/v/release/pingkit/agent)](https://github.com/pingkit/agent/releases)
 [![Add the repository to your Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fpingkit%2Fha-apps)
 
-<!-- OWED, screenshot: an iPhone Lock Screen with the agent's Internet Down alert arriving,
-     beside the agent's status page. A real capture only, never a mock-up. File it as
-     docs/img/push-arriving.png and replace this comment with:
-     ![An Internet Down alert from the agent arriving on an iPhone](docs/img/push-arriving.png) -->
 
 PingKit Agent runs on a device of your own that stays on: a Linux computer or NAS with Docker,
 a 64-bit Raspberry Pi 4 or 5, or Home Assistant. It watches your own network and tells you when
@@ -72,9 +68,10 @@ unprivileged Proxmox container, set `65532 65532` inside the container, as root,
 container refuses `0 2147483647` and the Proxmox host's setting does not reach it.
 [`compose/README.md`](compose/README.md) has the steps.
 
-## Raspberry Pi
+## Raspberry Pi, Debian and Ubuntu
 
-64-bit Raspberry Pi OS on a Raspberry Pi 4 or 5. The script refuses a 32-bit system.
+64-bit Raspberry Pi OS on a Raspberry Pi 4 or 5, or, from 1.1.0, Debian 12 or 13 and Ubuntu 22.04
+or 24.04 on an x86_64 machine. The script refuses a 32-bit system.
 
 ```sh
 curl -fsSL https://pingkit.app/agent/install.sh | sudo sh -s -- --claim-code <CODE>
@@ -110,7 +107,10 @@ Assistant 2026.2, apps were called add-ons.)
   three missed sweeps, up to 45 minutes at the default 15-minute sweep.
 - **A daily speed test** from the device that stays on, once it is paired, at a random minute
   each day (`PINGKIT_SPEED_TEST=manual` or `off` for a line with a data cap).
-- **Its own pages**, read-only and in 27 languages: overview, devices, timeline, outages with a
+- **Your services** (from 1.1.0). The agent checks that a NAS's web page, a printer or a port on a
+  server still answers, and warns you before its certificate runs out. Each check is one address and
+  one port on your own network, up to 25.
+- **Its own pages**, in 27 languages: overview, devices, services, timeline, outages with a
   30-day chart, and diagnostics. The pages that name your devices sit behind a six-digit PIN.
 - **Alerts to your own services**: a signed webhook (Home Assistant's webhook trigger, n8n,
   Node-RED), ntfy, Telegram, Discord, Pushover, and `apprise-api` for everything else, with
@@ -118,6 +118,9 @@ Assistant 2026.2, apps were called add-ons.)
 - **Home Assistant entities over MQTT**: an internet connectivity sensor, device counts, the
   last outage, and a device tracker or connectivity sensor per device. In Home Assistant the
   broker's credentials come from the Supervisor, so you type nothing.
+- **Keys for integrations** (from 1.1.0): a key, made on the agent's page, lets a program on your
+  network read the agent's status, devices, events and services, and follow new events as they
+  happen. It can change nothing.
 - **More than one network**: VLAN interfaces the host already has, and routed private subnets.
 - **With PingKit on your iPhone**: the push for every alert kind, a Live Activity during an
   outage, a Home Screen widget, Control Center and Siri, the Apple Watch, the dashboard, an
@@ -133,17 +136,17 @@ build, so a new destination cannot arrive unseen.
 
 | Destination | What, and when |
 |---|---|
-| PingKit's server, `monitor.pingkit.app` | Pairing (the claim code, and whether it runs in Docker, on a Raspberry Pi, in Home Assistant or elsewhere, and its CPU type). A check-in every five minutes: the agent's version, how long it has run, whether its internet check passed, and how many devices are online, a count and never a name. Alert events, which pass through to Apple's push service for your iPhone and are not stored: PingKit keeps the kind of event, how many and when. With the relay, one connection that carries commands from your iPhone, signed by your iPhone, and their sealed answers. |
+| PingKit's server, `monitor.pingkit.app` | Pairing (the claim code, and whether it runs in Docker, on a Raspberry Pi, in Home Assistant or elsewhere, and its CPU type). A check-in every five minutes: the agent's version, how long it has run, whether its internet check passed, and how many devices are online, a count and never a name. From 1.1.0 also roughly how many integration keys it holds (none, one, or two to four), whether one of them followed the event stream in the last 24 hours and, after its page has said so, that your iPhone cannot show alerts. Alert events, about your devices, your internet and the services you ask it to check, and a test alert when you send one: they pass through to Apple's push service for your iPhone and are not stored. PingKit keeps the kind of event, how many and when, with a random identifier for the device or service. With the relay, one connection that carries commands from your iPhone, signed by your iPhone, and their sealed answers. |
 | PingKit's speed endpoint, `speed.pingkit.app` | The daily speed test's traffic, unless you turn it off. |
-| `pingkit.app/agent/latest.json` | The newest version's number and its signature, to tell you an update exists. |
+| `pingkit.app/agent/latest.json` | The newest version's number and its signature, to tell you an update exists: once a day from an agent with no paired iPhone, and in the install script's daily update check if you turn it on, which downloads a new version from GitHub. |
 | The internet check: `1.1.1.1`, `8.8.8.8`, `9.9.9.9` | A ping or a connection attempt; a DNS question for the name of PingKit's server, asked of your router and of `1.1.1.1`; once an hour, a short-lived probe toward `1.1.1.1` that finds the first hop past your router. More often while something is wrong. |
 | Your own services | Only the notification targets and the MQTT broker you configure, and in Home Assistant its own Supervisor. |
-| Your own network | Discovery queries, pings and connection attempts to devices on your own network. |
+| Your own network | Discovery queries, pings and connection attempts to devices on your own network, and the checks of the services you name in `services:`, each refused if its name points outside your network. |
 
 Nothing else. Apple's push service is reached through PingKit's server only. Your device list
 stays on the agent: your iPhone reads it directly, on your network or through a VPN that routes
 to it, over an encrypted connection the two set up when you pair. An alert may name the device
-it is about on its way to your iPhone, but device names never rest on PingKit's servers. There
+or service it is about on its way to your iPhone, but those names never rest on PingKit's servers. There
 is no account.
 
 ## Free, and what Guardian adds
@@ -186,7 +189,7 @@ Honest and dated; check each project's own pages before you decide.
 | Home Assistant | Home Assistant app, entities over MQTT | Official integration (local polling) | Entities over MQTT | No |
 | Internet outage log | Yes, with where the fault looks to be | Yes | Yes (a plugin) | No |
 | Phones on private Wi-Fi addresses | Asks, with the evidence, whether it is a device it knows | Not matched | Flagged, not matched | Not matched |
-| Web interface | Read-only pages; settings live on the iPhone | A status page for activation | Full | A host list and its history |
+| Web interface | Its own pages; services and integration keys are set there, alert settings on the iPhone | A status page for activation | Full | A host list and its history |
 
 Fing Agent as published on fing.com/agent and fing.com/pricing, checked on 2026-11-09.
 NetAlertX and WatchYourLAN as their own READMEs and documentation describe them, checked on
@@ -201,7 +204,7 @@ an SPDX software bill of materials per architecture. Each release's notes give t
 signer and the command. To run exactly one signed build, pull it by digest and verify it:
 
 ```sh
-docker pull ghcr.io/pingkit/agent:1.0.0@sha256:<digest from the release notes>
+docker pull ghcr.io/pingkit/agent:1.1.0@sha256:<digest from the release notes>
 cosign verify ghcr.io/pingkit/agent@sha256:<digest> \
   --certificate-identity <the signer's email, printed in the release notes> \
   --certificate-oidc-issuer https://github.com/login/oauth
